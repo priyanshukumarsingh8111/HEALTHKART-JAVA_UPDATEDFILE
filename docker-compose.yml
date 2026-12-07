@@ -1,15 +1,15 @@
 services:
   healthkart-app:
     build:
-      context: .
+      context: ./healthkart-java
       dockerfile: Dockerfile
     container_name: healthkart-server
     restart: unless-stopped
     ports:
-      - "3000:3000"
-      - "9092:9092"
+      - "3000:3000"   # Spring Boot Web Application & REST APIs
+      - "9092:9092"   # Netty-SocketIO Real-time WebSockets & Teleconsultation
     volumes:
-      - ./data:/app/data
+      - ./healthkart-java/data:/app/data
     environment:
       - PORT=3000
       - TZ=Asia/Kolkata
@@ -26,3 +26,21 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+
+  # Optional MySQL 8.0 service (supply credentials via .env; never commit passwords)
+  # mysql:
+  #   image: mysql:8.0
+  #   container_name: healthkart-mysql
+  #   restart: unless-stopped
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+  #     MYSQL_DATABASE: healthkart_db
+  #     MYSQL_USER: ${HEALTHKART_DB_USERNAME:-healthkart_app}
+  #     MYSQL_PASSWORD: ${HEALTHKART_DB_PASSWORD:?Set HEALTHKART_DB_PASSWORD in .env}
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - mysql-data:/var/lib/mysql
+
+# volumes:
+#   mysql-data:
