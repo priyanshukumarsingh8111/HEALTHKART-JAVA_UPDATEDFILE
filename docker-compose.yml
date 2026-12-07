@@ -1,0 +1,28 @@
+services:
+  healthkart-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: healthkart-server
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "9092:9092"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=3000
+      - TZ=Asia/Kolkata
+      - JAVA_OPTS=-Xms256m -Xmx512m
+      - HEALTHKART_DB_TYPE=${HEALTHKART_DB_TYPE:-sqlite}
+      - HEALTHKART_DB_URL=${HEALTHKART_DB_URL:-}
+      - HEALTHKART_DB_USERNAME=${HEALTHKART_DB_USERNAME:-}
+      - HEALTHKART_DB_PASSWORD=${HEALTHKART_DB_PASSWORD:-}
+      - HEALTHKART_ALLOWED_ORIGINS=${HEALTHKART_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      - HEALTHKART_TOKEN_SECRET=${HEALTHKART_TOKEN_SECRET:-}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/servlets/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

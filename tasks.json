@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. Run HealthKart Web Server",
+            "type": "shell",
+            "command": "${workspaceFolder}/run-app.bat",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "2. Open HealthKart Web App in Browser",
+            "type": "shell",
+            "command": "cmd /c start http://localhost:3000",
+            "problemMatcher": []
+        },
+        {
+            "label": "3. Run HealthKart Swing Desktop GUI",
+            "type": "shell",
+            "command": "${workspaceFolder}/run-gui.bat",
+            "problemMatcher": []
+        },
+        {
+            "label": "4. Run Architecture & Rubrics Test Suite",
+            "type": "shell",
+            "command": "cd healthkart-java && java \"-Dloader.main=com.healthkart.ArchitectureVerificationRunner\" -cp target/healthkart-server-1.0.0.jar org.springframework.boot.loader.launch.PropertiesLauncher",
+            "problemMatcher": []
+        }
+    ]
+}
+
